@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125955-903E-MekeraSomerYesilEndpointPreservation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a semigroup with absorbing zero. Let $Z(S)$ be the set of elements $x\\in S$ for which there exists $t\\in S\\setminus\\{0\\}$ with $xt=0$ or $tx=0$. The ordinary zero-divisor digraph $\\Gamma(S)$ and the annihilator digraph $\\mathrm{AG}(S)$ both have vertex set $Z(S)\\setminus\\{0\\}$.\n\nFor vertices $x\\ne y$, the arc $x\\to y$ belongs to $\\Gamma(S)$ exactly when $xy=0$. It belongs to $\\mathrm{AG}(S)$ exactly when some $t\\in S$ satisfies $t(xy)=0$, $tx\\ne 0$ and $ty\\ne 0$, or some $t\\in S$ satisfies $(xy)t=0$, $xt\\ne 0$ and $yt\\ne 0$.\n\nA sink has no outgoing arcs and at least one incoming arc. A source has no incoming arcs and at least one outgoing arc. An end vertex is a sink or a source.\n\nIf $Z(S)\\ne S$, is every sink or source of $\\Gamma(S)$ an end vertex of $\\mathrm{AG}(S)$?",
+          "title": "Mekera–Somer–Yeşil endpoint preservation in the annihilator digraph",
+          "value": "The question asks whether the spanning inclusion from Theorem 4.6 also preserves the end vertices, whose definitions require the absence of arcs in one direction."
+        },
+        "zh": {
+          "statement": "设 $S$ 为带吸收零元的半群。元素 $x\\in S$ 属于 $Z(S)$，当且仅当存在 $t\\in S\\setminus\\{0\\}$ 使得 $xt=0$ 或 $tx=0$。通常的零因子有向图 $\\Gamma(S)$ 与湮灭子有向图 $\\mathrm{AG}(S)$ 的顶点集均为 $Z(S)\\setminus\\{0\\}$。\n\n对于满足 $x\\ne y$ 的顶点 $x,y$，弧 $x\\to y$ 属于 $\\Gamma(S)$ 当且仅当 $xy=0$。该弧属于 $\\mathrm{AG}(S)$ 当且仅当存在 $t\\in S$ 使得 $t(xy)=0$、$tx\\ne 0$ 且 $ty\\ne 0$，或存在 $t\\in S$ 使得 $(xy)t=0$、$xt\\ne 0$ 且 $yt\\ne 0$。\n\n汇点没有出弧且至少有一条入弧。源点没有入弧且至少有一条出弧。端点是汇点或源点。\n\n若 $Z(S)\\ne S$，$\\Gamma(S)$ 的每个汇点或源点是否仍是 $\\mathrm{AG}(S)$ 的端点？",
+          "title": "Mekera–Somer–Yeşil 的湮灭子有向图端点保持问题",
+          "value": "定理 4.6 的生成子图包含关系保留原有的弧。本题考察该包含关系是否也保留端点，因为端点还要求某一方向没有弧。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rasie Mekera",
+          "Defne Somer",
+          "Didem Yeşil"
+        ],
+        "locator": "arXiv:2608.09243v2, §7, p. 17, conclusion paragraph beginning “Future studies”, sentence beginning “Whether the sinks and the sources”.",
+        "path": "README.md",
+        "prior_credit": "Mekera, Somer and Yeşil pose the endpoint question in §7 and prove the spanning inclusion in Theorem 4.6. TrureTuring contributors subsequently give a finite matrix submonoid with an ordinary sink that acquires an outgoing arc and retains an incoming arc. The opposite monoid gives the corresponding source failure. The pinned Lean theorem MekeraEndpointPreservationRefutation.result refutes the universal endpoint assertion.",
+        "revision": "7c5d71f803198fdee1867bd72ba5bda11b2b7565",
+        "sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604"
+      },
+      "state": "preparing",
+      "target_digest": "32ece45617ba1e95a7a70c493b9b97634c546a886fadd21ff204dcd9417239f4"
+    }
+  }
 }
