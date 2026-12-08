@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite and infinite carriers in Type 0 are admitted. An identity is optional.",
+      "clause": "semigroup-with-zero",
+      "conclusion": "The ordinary and annihilator arcs are computed with the same multiplication and zero.",
+      "definitions": "SemigroupWithZero gives associative multiplication and a zero absorbing on both sides.",
+      "dependencies": "Mathlib.Algebra.GroupWithZero.Defs supplies SemigroupWithZero.",
+      "hypotheses": "Every s in S satisfies 0s = s0 = 0.",
+      "nonvacuity": "The eight-element multiplicative matrix submonoid and its opposite are examples.",
+      "quantifiers": "The target is universal in the carrier and its semigroup-with-zero structure. The Lean carrier is in Type 0.",
+      "scope_and_credit": "Section 2 fixes S to be a semigroup with zero throughout Mekera, Somer and Yeşil's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness may equal the zero divisor it annihilates. The zero element is always excluded as a vertex.",
+      "clause": "zero-divisors-and-vertices",
+      "conclusion": "Both graphs use exactly the nonzero left or right zero divisors.",
+      "definitions": "Membership of Z(S) uses xt = 0 or tx = 0. Each graph has vertex set Z(S) with zero removed.",
+      "dependencies": "The target defines mekeraZeroDivisor and mekeraVertex directly.",
+      "hypotheses": "The preservation claim assumes Z(S) is a proper subset, rendered as ∃ z : S, ¬ mekeraZeroDivisor z.",
+      "nonvacuity": "The identity in the finite counterexample is outside Z(S), and yx = 0 places the distinct nonzero x and y in the common vertex set.",
+      "quantifiers": "For each x, the definition quantifies existentially over a nonzero t in S. Properness quantifies existentially over z outside Z(S).",
+      "scope_and_credit": "Section 2 gives Z(S) and Definitions 2.1 and 4.1 specify the common vertex set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality rules out loops even when x² = 0.",
+      "clause": "ordinary-arc",
+      "conclusion": "The test uses the product of the tail followed by the head.",
+      "definitions": "Definition 2.1 places an arc from x to y when both are vertices, x and y are distinct, and xy = 0.",
+      "dependencies": "Uses mekeraVertex, multiplication and equality to zero.",
+      "hypotheses": "The two vertex tests and the inequality are conjuncts in the Lean relation.",
+      "nonvacuity": "The counterexample has the ordinary arc y → x.",
+      "quantifiers": "The relation is on ordered pairs of elements of S.",
+      "scope_and_credit": "The ordinary digraph is Definition 2.1, with the extended digraph defined separately in Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absorption and the nonvanishing tests preclude t = 0. Both endpoints are tested separately.",
+      "clause": "annihilator-arc",
+      "conclusion": "A left witness or a right witness suffices for the arc x → y.",
+      "definitions": "Each disjunct expands the corresponding annihilator of xy minus the union of the annihilators of x and y.",
+      "dependencies": "Uses mekeraVertex and the two ordered product tests in mekeraAnnihilatorArc.",
+      "hypotheses": "Within one disjunct the same t annihilates xy and annihilates neither endpoint on that side.",
+      "nonvacuity": "In the finite example the identity witnesses y → x and t witnesses the extra arc x → y.",
+      "quantifiers": "The arc relation tests each ordered pair of distinct vertices and allows a witness in S on either side.",
+      "scope_and_credit": "Definition 4.1 uses either side. Theorem 4.6 ensures that every ordinary arc persists when Z(S) ≠ S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices and vertices with both directions of incident arcs satisfy neither endpoint predicate.",
+      "clause": "end-vertices",
+      "conclusion": "The end-vertex predicate is the disjunction of the sink and source predicates.",
+      "definitions": "A sink has out-degree zero and positive in-degree. A source has in-degree zero and positive out-degree.",
+      "dependencies": "Uses mekeraIsSink and mekeraIsSource with the respective arc relation.",
+      "hypotheses": "The endpoint predicates apply to either of the two arc relations, which enforce the vertex conditions.",
+      "nonvacuity": "The example has an ordinary sink, and its opposite has an ordinary source.",
+      "quantifiers": "For each proposed endpoint, one direction has no incident arcs universally and the other direction has at least one actual arc.",
+      "scope_and_credit": "The definitions immediately precede Definition 2.1 in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless ordinary graph has no endpoints. A finite counterexample with arcs suffices to refute the unrestricted question.",
+      "clause": "forward-endpoint-preservation",
+      "conclusion": "Every ordinary endpoint remains an annihilator endpoint. Theorem 4.6 retains its original incident arc, so any preserved endpoint keeps its kind.",
+      "definitions": "The hypothesis tests either kind of endpoint in Γ(S), and the conclusion tests either kind for the same x in AG(S).",
+      "dependencies": "The target directly uses Definitions 2.1 and 4.1 and the end-vertex predicates. Theorem 4.6 explains the same-kind interpretation.",
+      "hypotheses": "Membership of Z(S) is exactly the one-sided definition in Section 2 and the properness condition is explicit.",
+      "nonvacuity": "The ordinary sink in the matrix submonoid has an incoming arc and the opposite ordinary source has an outgoing arc.",
+      "quantifiers": "Under Z(S) ≠ S, the claim quantifies over every x in each semigroup with zero.",
+      "scope_and_credit": "Mekera, Somer and Yeşil ask the forward question in arXiv:2608.09243v2, §7, p. 17. Theorem 3.3 compares Γ and Γ_E. The finite counterexamples come from TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c341bb20e4d5dc97b30ffb3f63b94baa57ebe25b00a8c789248c2d2f29a3151a",
+  "repository": "lean4human/L4H-20261208-125955-903E-MekeraSomerYesilEndpointPreservation",
+  "reviewer_operation": "site-review-a4dnAEbBTuKB1hT0BzvyTD4nq899xmtzsv2AYnmZ3fE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English frozen manuscript, the Chinese publication text and the registered Target.lean track the full forward endpoint sentence in the versioned conclusion. Section 2 and Definitions 2.1 and 4.1 supply each definition, including distinct nonzero endpoints and a positive degree in the opposite direction. Under Theorem 4.6 an existing incident arc persists, so preserving an endpoint preserves its kind. The original paper gives the inclusion and poses the endpoint problem. Its theorem about ordinary versus extended digraphs supplies the analogy. The finite counterexamples and the negation of the formal target are credited to the later pinned TrureTuring work.",
+  "source_digest": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604",
+  "target_id": "proposition"
+}

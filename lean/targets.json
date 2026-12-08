@@ -24,6 +24,30 @@
           "value": "定理 4.6 的生成子图包含关系保留原有的弧。本题考察该包含关系是否也保留端点，因为端点还要求某一方向没有弧。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonzero annihilators may equal the element tested. Arcs exclude loops, and isolated vertices are excluded from both endpoint classes.",
+        "correspondence": {
+          "conclusion": "Each sink or source of Γ(S) remains a sink or source of AG(S).",
+          "correspondence": "The frozen Lean target uses SemigroupWithZero, an existential outside Z(S), the ordered arc predicates and the implication from an ordinary endpoint to an annihilator endpoint for the same element.",
+          "definitions": "Both graphs have vertex set Z(S) without zero. The ordinary graph uses a zero ordered product between distinct vertices. The annihilator graph uses an annihilator of the ordered product outside the union of the two endpoint annihilators on the same side. End vertices have a positive degree in exactly one direction.",
+          "hypotheses": "S is a semigroup with absorbing zero. Z(S) ≠ S requires an element with no nonzero annihilator on either side.",
+          "reviewer": "site-review-a4dnAEbBTuKB1hT0BzvyTD4nq899xmtzsv2AYnmZ3fE",
+          "scope": "This is the forward endpoint question for semigroups. The classification, inclusion, nilpotent adjacency and matrix rank questions elsewhere in the paragraph concern different propositions.",
+          "source_statement": "arXiv:2608.09243v2, §7, p. 17, the sentence beginning ‘Whether the sinks and the sources’. Section 2 and Definitions 2.1 and 4.1 give the meanings of the graph terms."
+        },
+        "dependencies": "The paper's §2, Definitions 2.1 and 4.1, and Theorem 4.6 provide the source correspondence. The target imports Mathlib.Algebra.GroupWithZero.Defs.",
+        "domains": "Semigroups with absorbing zero in Type 0. The finite counterexample also settles the negative answer for the paper's unrestricted carrier convention.",
+        "evidence": {
+          "audit_sha256": "8252ba4d0c7419eef70987e99d7747899e32d2ea4111117e664647508e2322a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c341bb20e4d5dc97b30ffb3f63b94baa57ebe25b00a8c789248c2d2f29a3151a"
+        },
+        "nonvacuity": "An eight-element monoid with zero satisfies properness via its identity and has an ordinary sink with an incoming arc. The opposite example has an ordinary source.",
+        "preparer": "site-publication-7c5d71f803198fdee1867bd72ba5bda11b2b7565",
+        "reviewer": "site-review-a4dnAEbBTuKB1hT0BzvyTD4nq899xmtzsv2AYnmZ3fE",
+        "source_sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604",
+        "target_digest": "32ece45617ba1e95a7a70c493b9b97634c546a886fadd21ff204dcd9417239f4"
+      },
       "source": {
         "authors": [
           "Rasie Mekera",
@@ -36,7 +60,7 @@
         "revision": "7c5d71f803198fdee1867bd72ba5bda11b2b7565",
         "sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32ece45617ba1e95a7a70c493b9b97634c546a886fadd21ff204dcd9417239f4"
     }
   }
