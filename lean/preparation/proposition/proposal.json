@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The multiplication on $S$ is associative and $0s=s0=0$ for every $s\\in S$.",
+      "id": "semigroup-with-zero",
+      "lean_fragment": "∀ (S : Type) [SemigroupWithZero S]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Z(S)$ be the set of elements $x\\in S$ for which there exists $t\\in S\\setminus\\{0\\}$ with $xt=0$ or $tx=0$. The ordinary zero-divisor digraph $\\Gamma(S)$ and the annihilator digraph $\\mathrm{AG}(S)$ both have vertex set $Z(S)\\setminus\\{0\\}$.\n\nFor vertices $x\\ne y$, the arc $x\\to y$ belongs to $\\Gamma(S)$ exactly when $xy=0$.",
+      "id": "zero-divisors-and-vertices",
+      "lean_fragment": "x ≠ 0 ∧ mekeraZeroDivisor x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vertices $x\\ne y$, the arc $x\\to y$ belongs to $\\Gamma(S)$ exactly when $xy=0$.",
+      "id": "ordinary-arc",
+      "lean_fragment": "mekeraVertex x ∧ mekeraVertex y ∧ x ≠ y ∧ x * y = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It belongs to $\\mathrm{AG}(S)$ exactly when some $t\\in S$ satisfies $t(xy)=0$, $tx\\ne 0$ and $ty\\ne 0$, or some $t\\in S$ satisfies $(xy)t=0$, $xt\\ne 0$ and $yt\\ne 0$.",
+      "id": "annihilator-arc",
+      "lean_fragment": "((∃ t : S, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0) ∨\n      (∃ t : S, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sink has no outgoing arcs and at least one incoming arc. A source has no incoming arcs and at least one outgoing arc. An end vertex is a sink or a source.",
+      "id": "end-vertices",
+      "lean_fragment": "(∀ y, ¬ edge x y) ∧ ∃ y, edge y x\n\ndef mekeraIsSource {S : Type} (edge : S → S → Prop) (x : S) : Prop :=\n  (∀ y, ¬ edge y x) ∧ ∃ y, edge x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $Z(S)\\ne S$, is every sink or source of $\\Gamma(S)$ an end vertex of $\\mathrm{AG}(S)$?",
+      "id": "forward-endpoint-preservation",
+      "lean_fragment": "∀ x : S, (mekeraIsSink mekeraGammaArc x ∨ mekeraIsSource mekeraGammaArc x) →\n      mekeraIsSink mekeraAnnihilatorArc x ∨ mekeraIsSource mekeraAnnihilatorArc x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c5d71f803198fdee1867bd72ba5bda11b2b7565",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conclusion question as a universal implication for each sink or source under the spanning inclusion.",
+      "credit": "Rasie Mekera, Defne Somer and Didem Yeşil define the digraphs and pose the question in arXiv:2608.09243v2, §7, p. 17. TrureTuring gives the later formal counterexample using a finite matrix submonoid and its opposite.",
+      "motivation": "Theorem 4.6 preserves every ordinary arc under Z(S) ≠ S. The question is whether the additional arcs can remove a vertex's sink or source status.",
+      "statement": "Let $S$ be a semigroup with absorbing zero. Let $Z(S)$ be the set of elements $x\\in S$ for which there exists $t\\in S\\setminus\\{0\\}$ with $xt=0$ or $tx=0$. The ordinary zero-divisor digraph $\\Gamma(S)$ and the annihilator digraph $\\mathrm{AG}(S)$ both have vertex set $Z(S)\\setminus\\{0\\}$.\n\nFor vertices $x\\ne y$, the arc $x\\to y$ belongs to $\\Gamma(S)$ exactly when $xy=0$. It belongs to $\\mathrm{AG}(S)$ exactly when some $t\\in S$ satisfies $t(xy)=0$, $tx\\ne 0$ and $ty\\ne 0$, or some $t\\in S$ satisfies $(xy)t=0$, $xt\\ne 0$ and $yt\\ne 0$.\n\nA sink has no outgoing arcs and at least one incoming arc. A source has no incoming arcs and at least one outgoing arc. An end vertex is a sink or a source.\n\nIf $Z(S)\\ne S$, is every sink or source of $\\Gamma(S)$ an end vertex of $\\mathrm{AG}(S)$?",
+      "title": "Mekera–Somer–Yeşil endpoint preservation in the annihilator digraph"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个带零半群中的汇点和源点检验从普通零因子有向图到湮灭子有向图的端点保持。",
+      "credit": "Rasie Mekera、Defne Somer 与 Didem Yeşil 定义这两种有向图，并在 arXiv:2608.09243v2 第 7 节第 17 页提出此问。TrureTuring 随后给出了有限矩阵子幺半群及其反幺半群的形式化反例。",
+      "motivation": "定理 4.6 表明，当 Z(S) ≠ S 时，原有的弧全部保留。原题询问新增的弧会不会让汇点或源点失去端点性质。",
+      "statement": "设 $S$ 为带吸收零元的半群。元素 $x\\in S$ 属于 $Z(S)$，当且仅当存在 $t\\in S\\setminus\\{0\\}$ 使得 $xt=0$ 或 $tx=0$。通常的零因子有向图 $\\Gamma(S)$ 与湮灭子有向图 $\\mathrm{AG}(S)$ 的顶点集均为 $Z(S)\\setminus\\{0\\}$。\n\n对于满足 $x\\ne y$ 的顶点 $x,y$，弧 $x\\to y$ 属于 $\\Gamma(S)$ 当且仅当 $xy=0$。该弧属于 $\\mathrm{AG}(S)$ 当且仅当存在 $t\\in S$ 使得 $t(xy)=0$、$tx\\ne 0$ 且 $ty\\ne 0$，或存在 $t\\in S$ 使得 $(xy)t=0$、$xt\\ne 0$ 且 $yt\\ne 0$。\n\n汇点没有出弧且至少有一条入弧。源点没有入弧且至少有一条出弧。端点是汇点或源点。\n\n若 $Z(S)\\ne S$，$\\Gamma(S)$ 的每个汇点或源点是否仍是 $\\mathrm{AG}(S)$ 的端点？",
+      "title": "Mekera–Somer–Yeşil 的湮灭子有向图端点保持问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125955-903E-MekeraSomerYesilEndpointPreservation",
+  "review_scope": {
+    "boundary_cases": "Nonzero annihilators may equal the element tested. Arcs exclude loops, and isolated vertices are excluded from both endpoint classes.",
+    "correspondence": {
+      "conclusion": "Each sink or source of Γ(S) remains a sink or source of AG(S).",
+      "correspondence": "The frozen Lean target uses SemigroupWithZero, an existential outside Z(S), the ordered arc predicates and the implication from an ordinary endpoint to an annihilator endpoint for the same element.",
+      "definitions": "Both graphs have vertex set Z(S) without zero. The ordinary graph uses a zero ordered product between distinct vertices. The annihilator graph uses an annihilator of the ordered product outside the union of the two endpoint annihilators on the same side. End vertices have a positive degree in exactly one direction.",
+      "hypotheses": "S is a semigroup with absorbing zero. Z(S) ≠ S requires an element with no nonzero annihilator on either side.",
+      "reviewer": "site-review-a4dnAEbBTuKB1hT0BzvyTD4nq899xmtzsv2AYnmZ3fE",
+      "scope": "This is the forward endpoint question for semigroups. The classification, inclusion, nilpotent adjacency and matrix rank questions elsewhere in the paragraph concern different propositions.",
+      "source_statement": "arXiv:2608.09243v2, §7, p. 17, the sentence beginning ‘Whether the sinks and the sources’. Section 2 and Definitions 2.1 and 4.1 give the meanings of the graph terms."
+    },
+    "dependencies": "The paper's §2, Definitions 2.1 and 4.1, and Theorem 4.6 provide the source correspondence. The target imports Mathlib.Algebra.GroupWithZero.Defs.",
+    "domains": "Semigroups with absorbing zero in Type 0. The finite counterexample also settles the negative answer for the paper's unrestricted carrier convention.",
+    "nonvacuity": "An eight-element monoid with zero satisfies properness via its identity and has an ordinary sink with an incoming arc. The opposite example has an ordinary source.",
+    "preparer": "site-publication-7c5d71f803198fdee1867bd72ba5bda11b2b7565",
+    "reviewer": "site-review-a4dnAEbBTuKB1hT0BzvyTD4nq899xmtzsv2AYnmZ3fE",
+    "source_sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604",
+    "target_digest": "32ece45617ba1e95a7a70c493b9b97634c546a886fadd21ff204dcd9417239f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rasie Mekera",
+      "Defne Somer",
+      "Didem Yeşil"
+    ],
+    "locator": "arXiv:2608.09243v2, §7, p. 17, conclusion paragraph beginning “Future studies”, sentence beginning “Whether the sinks and the sources”.",
+    "path": "README.md",
+    "prior_credit": "Mekera, Somer and Yeşil pose the endpoint question in §7 and prove the spanning inclusion in Theorem 4.6. TrureTuring contributors subsequently give a finite matrix submonoid with an ordinary sink that acquires an outgoing arc and retains an incoming arc. The opposite monoid gives the corresponding source failure. The pinned Lean theorem MekeraEndpointPreservationRefutation.result refutes the universal endpoint assertion.",
+    "revision": "7c5d71f803198fdee1867bd72ba5bda11b2b7565",
+    "sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604"
+  },
+  "source_digest": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604",
+  "sources": {
+    "README.md": {
+      "sha256": "40d6eaee996faebb117649eb6624378d1186cb67cbb8978c237ec82e2320e604"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Defs\n\n/-- A left or right zero divisor has a nonzero annihilator on at least one side. -/\ndef mekeraZeroDivisor {S : Type} [Mul S] [Zero S] (x : S) : Prop :=\n  ∃ t : S, t ≠ 0 ∧ (x * t = 0 ∨ t * x = 0)\n\n/-- Both digraphs have the nonzero zero divisors as vertices. -/\ndef mekeraVertex {S : Type} [Mul S] [Zero S] (x : S) : Prop :=\n  x ≠ 0 ∧ mekeraZeroDivisor x\n\n/-- The ordinary zero-divisor digraph of Definition 2.1. -/\ndef mekeraGammaArc {S : Type} [Mul S] [Zero S] (x y : S) : Prop :=\n  mekeraVertex x ∧ mekeraVertex y ∧ x ≠ y ∧ x * y = 0\n\n/-- The annihilator digraph of Definition 4.1, using witnesses on either side. -/\ndef mekeraAnnihilatorArc {S : Type} [Mul S] [Zero S] (x y : S) : Prop :=\n  mekeraVertex x ∧ mekeraVertex y ∧ x ≠ y ∧\n    ((∃ t : S, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0) ∨\n      (∃ t : S, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0))\n\ndef mekeraIsSink {S : Type} (edge : S → S → Prop) (x : S) : Prop :=\n  (∀ y, ¬ edge x y) ∧ ∃ y, edge y x\n\ndef mekeraIsSource {S : Type} (edge : S → S → Prop) (x : S) : Prop :=\n  (∀ y, ¬ edge y x) ∧ ∃ y, edge x y\n\n/-- Every ordinary endpoint remains an endpoint when the zero divisors form a proper subset. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [SemigroupWithZero S], (∃ z : S, ¬ mekeraZeroDivisor z) →\n    ∀ x : S, (mekeraIsSink mekeraGammaArc x ∨ mekeraIsSource mekeraGammaArc x) →\n      mekeraIsSink mekeraAnnihilatorArc x ∨ mekeraIsSource mekeraAnnihilatorArc x\n",
+    "state": "preparing",
+    "target_digest": "32ece45617ba1e95a7a70c493b9b97634c546a886fadd21ff204dcd9417239f4"
+  },
+  "target_id": "proposition"
+}
